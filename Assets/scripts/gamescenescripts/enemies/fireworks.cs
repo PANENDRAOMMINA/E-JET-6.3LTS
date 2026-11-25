@@ -21,7 +21,7 @@ public class fireworks : MonoBehaviour
 
     private void Awake()
     {
-        fixedPoint = new Vector2(FindObjectOfType<signal>().x,FindObjectOfType<signal>().y+2);
+        fixedPoint = new Vector2(FindFirstObjectByType<signal>().x, FindFirstObjectByType<signal>().y + 2);
         rb = GetComponent<Rigidbody2D>();
         anim = GameObject.Find("Gameover").GetComponent<Animator>();
     }

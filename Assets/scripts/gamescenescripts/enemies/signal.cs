@@ -15,8 +15,8 @@ public class signal : MonoBehaviour
     {
         if(collision.gameObject.tag=="round rocket")
         {
-            FindObjectOfType<fireworks>().change_direction = true;
-            FindObjectOfType<fireworks>().rotate = true;
+            FindFirstObjectByType<fireworks>().change_direction = true;
+            FindFirstObjectByType<fireworks>().rotate = true;
         }
     }
 }

@@ -37,7 +37,6 @@ public class pausescript : MonoBehaviour
     {
         if(back.WasPressedThisFrame()&&ispaused)
         {
-
             //admanager.instance.showinterstitialad();
             Time.timeScale = 0f;
             pause.SetActive(true);

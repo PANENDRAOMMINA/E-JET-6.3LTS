@@ -33,8 +33,8 @@ public class menuUI : MonoBehaviour
     IEnumerator setcamera(float time)
     {
         yield return new WaitForSeconds(time);
-        FindObjectOfType<camera>().movecamera = true;
-        FindObjectOfType<loadingscreen>().loadscreen();
+        FindFirstObjectByType<camera>().movecamera = true;
+        FindFirstObjectByType<loadingscreen>().loadscreen();
     }
 
     IEnumerator startmove()

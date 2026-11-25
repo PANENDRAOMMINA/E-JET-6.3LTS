@@ -26,7 +26,7 @@ public class loadingscreen : MonoBehaviour
     {
         yield return new WaitForSeconds(time);
         anim.SetBool("loadscene", true);
-        FindObjectOfType<menuUI>().loadgameplay();
+        FindFirstObjectByType<menuUI>().loadgameplay();
     }
     IEnumerator changesentence(float time)
     {

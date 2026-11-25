@@ -53,6 +53,7 @@ public class jetpacker : MonoBehaviour
     void Start()
     {
         audiomanager.instance.play("bg sound");
+        Application.targetFrameRate = 30;
     }
 
     // Update is called once per frame
@@ -83,6 +84,7 @@ public class jetpacker : MonoBehaviour
             rb.linearVelocity = -Vector2.up * jumpforce;
            
         }
+
         if(ispushed)
         {
             rb.AddForce(new Vector2(-3f,0f),ForceMode2D.Impulse);

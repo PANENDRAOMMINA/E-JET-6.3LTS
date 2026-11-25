@@ -18,10 +18,10 @@ public class spawner : MonoBehaviour
     public Text scoretext;
 
     public bool stopspawning=false;
-    float y1, y2,y3,rtime=0;
+    float y1, y2,y3;
     public int r=0;
     public  float _time2=0;
-    private bool started=false;
+   
     public static spawner instance;
     
 

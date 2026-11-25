@@ -7,7 +7,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Slider))]
 public class settings : MonoBehaviour
 {
-    public audiomanager audio;
+    public new audiomanager audio;
     public GameObject audiomanager;
     public int enableaudio;
    
