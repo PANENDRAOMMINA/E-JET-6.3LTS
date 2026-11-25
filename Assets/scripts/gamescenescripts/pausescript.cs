@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 public class pausescript : MonoBehaviour
 {
@@ -11,6 +12,8 @@ public class pausescript : MonoBehaviour
     public static pausescript instance;
     public Animator anim;
 
+
+    private InputAction back;
    
     public void Awake()
     {
@@ -19,6 +22,10 @@ public class pausescript : MonoBehaviour
         {
             instance = this;
         }
+
+        back = new InputAction("Back", InputActionType.Button, "<keyboard>/Escape");
+
+
     }
     void Start()
     {
@@ -28,7 +35,7 @@ public class pausescript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape)&&ispaused)
+        if(back.WasPressedThisFrame()&&ispaused)
         {
 
             //admanager.instance.showinterstitialad();

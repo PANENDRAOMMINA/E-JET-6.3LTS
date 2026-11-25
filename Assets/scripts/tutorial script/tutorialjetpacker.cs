@@ -30,7 +30,7 @@ public class tutorialjetpacker : MonoBehaviour
     public static tutorialjetpacker instance;
     void Awake()
     {
-         rb = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();
         particles = GetComponent<ParticleSystem>();
 
         fill = GameObject.Find("loadingfill").GetComponent<Image>();
