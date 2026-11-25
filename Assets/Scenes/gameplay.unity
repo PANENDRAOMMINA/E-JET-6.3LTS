@@ -1118,6 +1118,7 @@ MonoBehaviour:
   whatisground:
     serializedVersion: 2
     m_Bits: 256
+  Thrust: {fileID: 6051694421418045943, guid: 7efab518bfa25c3409289cdffc68dd70, type: 3}
   burst: {fileID: 971451805}
   jumpforce: 6.8
   fill: {fileID: 1501434896}

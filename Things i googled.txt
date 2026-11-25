@@ -11,6 +11,10 @@ Assembly name 'Google.IOSResolver' does not match file name 'Google.IOSResolver_
 Assembly 'Assets/PlayServicesResolver/Editor/Google.JarResolver_v1.2.136.0.dll' will not be loaded due to errors:
 Assembly name 'Google.JarResolver' does not match file name 'Google.JarResolver_v1.2.136.0'
 
+Answer - Removed all the folders assosciated with the ads plugin 
+------------------------------------------------------------------------------------------------
+
+
 'Gameover' AnimationEvent has no function name specified!
 
 

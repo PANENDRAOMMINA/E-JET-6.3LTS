@@ -49,6 +49,7 @@ public class fireworks : MonoBehaviour
             }
         }
     }
+
     public void changerotation()
     {
         currentAngle += angularSpeed * Time.deltaTime;

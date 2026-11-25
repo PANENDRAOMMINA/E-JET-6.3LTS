@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 public class tutorialjetpacker : MonoBehaviour
 {
@@ -17,16 +18,28 @@ public class tutorialjetpacker : MonoBehaviour
     private ParticleSystem particles;
     public Image fill;
 
+
+    private InputAction thrust;
+
+
+    void OnEnable() => thrust.Enable();
+    void OnDisable() => thrust.Disable();
+   
+
+
     public static tutorialjetpacker instance;
     void Awake()
     {
          rb = GetComponent<Rigidbody2D>();
         particles = GetComponent<ParticleSystem>();
+
         fill = GameObject.Find("loadingfill").GetComponent<Image>();
         if (instance == null)
         {
             instance = this;
         }
+
+        thrust = new InputAction("Thrust", InputActionType.Button, "<Pointer>/press");
     }
     void Start()
     {
@@ -39,7 +52,7 @@ public class tutorialjetpacker : MonoBehaviour
         isgrounded = Physics2D.OverlapCircle(freepos.position, checkRadius, whatisground);
 
 
-        if (isgrounded == true && Input.GetMouseButtonDown(0))
+        if (isgrounded == true && thrust.WasPressedThisFrame())
         {
             rb.linearVelocity = Vector2.up * jumpforce;
             burst.SetActive(true);
@@ -49,7 +62,7 @@ public class tutorialjetpacker : MonoBehaviour
         {
             loadingbar.instance.increasefuel();
         }
-        if (Input.GetMouseButton(0) && fill.fillAmount > 0)
+        if (thrust.IsPressed() && fill.fillAmount > 0)
         {
             rb.linearVelocity = Vector2.up * jumpforce;
             burst.SetActive(true);

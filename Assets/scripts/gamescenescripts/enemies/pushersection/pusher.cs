@@ -51,7 +51,6 @@ public class pusher : MonoBehaviour
 
                 if (transform.position.x < 7.3f && thrust)
                 {
-
                     if (transform.position.x > 3.1f)
                     {
                         rb.linearVelocity = Vector2.left * 20f;
