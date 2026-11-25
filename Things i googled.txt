@@ -1,0 +1,17 @@
+Things i googled 
+
+Assembly 'Assets/PlayServicesResolver/Editor/Google.VersionHandlerImpl_v1.2.136.0.dll' will not be loaded due to errors:
+Assembly name 'Google.VersionHandlerImpl' does not match file name 'Google.VersionHandlerImpl_v1.2.136.0'
+
+Assembly 'Assets/PlayServicesResolver/Editor/Google.IOSResolver_v1.2.136.0.dll' will not be loaded due to errors:
+Unable to resolve reference 'UnityEditor.iOS.Extensions.Xcode'. Is the assembly missing or incompatible with the current platform?
+Reference validation can be disabled in the Plugin Inspector.
+Assembly name 'Google.IOSResolver' does not match file name 'Google.IOSResolver_v1.2.136.0'
+
+Assembly 'Assets/PlayServicesResolver/Editor/Google.JarResolver_v1.2.136.0.dll' will not be loaded due to errors:
+Assembly name 'Google.JarResolver' does not match file name 'Google.JarResolver_v1.2.136.0'
+
+'Gameover' AnimationEvent has no function name specified!
+
+
+

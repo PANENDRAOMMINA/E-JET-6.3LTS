@@ -41,11 +41,11 @@ public class fireworks : MonoBehaviour
         {
             if (rotate)
             {
-                rb.velocity = Vector2.left * speed;
+                rb.linearVelocity = Vector2.left * speed;
             }
             else
             {
-                rb.velocity = Vector2.right * speed;
+                rb.linearVelocity = Vector2.right * speed;
             }
         }
     }

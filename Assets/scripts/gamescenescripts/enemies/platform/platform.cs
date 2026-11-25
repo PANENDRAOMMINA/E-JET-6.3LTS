@@ -33,22 +33,22 @@ public class platform : MonoBehaviour
         {
             if (transform.position.x > 0)
             {
-                rb.velocity = Vector2.left * 2f;
+                rb.linearVelocity = Vector2.left * 2f;
             }
             else
             {
-                rb.velocity = Vector2.left * 0;
+                rb.linearVelocity = Vector2.left * 0;
             }
         }
         if(move==false)
             {
                 if (transform.position.x < 5.9)
                 {
-                    rb.velocity = Vector2.right * 2f;
+                    rb.linearVelocity = Vector2.right * 2f;
                 }
                 else
                 {
-                    rb.velocity = Vector2.right * 0;
+                    rb.linearVelocity = Vector2.right * 0;
                 }
             }
 

@@ -32,7 +32,7 @@ public class tutorialrocket : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.velocity = Vector2.left * speed;
+        rb.linearVelocity = Vector2.left * speed;
     }
     private void OnCollisionEnter2D(Collision2D col)
     {

@@ -8,6 +8,6 @@ public class cloudscript : MonoBehaviour
     public float speed;
     private void Update()
     {
-        rb.velocity = Vector2.left * speed;
+        rb.linearVelocity = Vector2.left * speed;
     }
 }

@@ -26,19 +26,19 @@ public class charger : MonoBehaviour
         {
             if (transform.position.y < -5.2f)
             {
-                rb.velocity = Vector2.up * 3f;
+                rb.linearVelocity = Vector2.up * 3f;
             }
             else
-                rb.velocity = Vector2.up * 0f;
+                rb.linearVelocity = Vector2.up * 0f;
         }
         else
         {
             if (transform.position.y > -6.32f)
             {
-                rb.velocity = Vector2.down * 3f;
+                rb.linearVelocity = Vector2.down * 3f;
             }
             else
-                rb.velocity = Vector2.down * 0f;
+                rb.linearVelocity = Vector2.down * 0f;
         }
     }
 }

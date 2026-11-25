@@ -41,11 +41,11 @@ public class pusher : MonoBehaviour
 
                 if (transform.position.x > 7.1f)
                 {
-                    rb.velocity = Vector2.left * 1.2f;
+                    rb.linearVelocity = Vector2.left * 1.2f;
                 }
                 else
                 {
-                    rb.velocity = Vector2.left * 0f;
+                    rb.linearVelocity = Vector2.left * 0f;
                 }
                 StartCoroutine(Waittime(1.2f));
 
@@ -54,11 +54,11 @@ public class pusher : MonoBehaviour
 
                     if (transform.position.x > 3.1f)
                     {
-                        rb.velocity = Vector2.left * 20f;
+                        rb.linearVelocity = Vector2.left * 20f;
                     }
                     else
                     {
-                        rb.velocity = Vector2.left * 0f;
+                        rb.linearVelocity = Vector2.left * 0f;
                     }
                 }
             }
@@ -66,11 +66,11 @@ public class pusher : MonoBehaviour
             {
                 if (transform.position.x < 7.6f)
                 {
-                    rb.velocity = Vector2.right * 5.0f;
+                    rb.linearVelocity = Vector2.right * 5.0f;
                 }
                 else
                 {
-                    rb.velocity = Vector2.right * 0f;
+                    rb.linearVelocity = Vector2.right * 0f;
                     thrust = false;
                     forcemove = false;
                     time = 0;

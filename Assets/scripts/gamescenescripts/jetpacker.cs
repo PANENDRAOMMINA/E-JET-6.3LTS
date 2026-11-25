@@ -45,7 +45,7 @@ public class jetpacker : MonoBehaviour
         
         if(isgrounded==true&&Input.GetMouseButtonDown(0))
         {
-            rb.velocity = Vector2.up*jumpforce;
+            rb.linearVelocity = Vector2.up*jumpforce;
             burst.SetActive(true);
             loadingbar.instance.decreasefuel();
         }
@@ -55,14 +55,14 @@ public class jetpacker : MonoBehaviour
         }
         if(Input.GetMouseButton(0)&&fill.fillAmount>0)
         {
-            rb.velocity = Vector2.up * jumpforce;
+            rb.linearVelocity = Vector2.up * jumpforce;
             burst.SetActive(true);
             loadingbar.instance.decreasefuel();
         }
         else
         {
             burst.SetActive(false);
-            rb.velocity = -Vector2.up * jumpforce;
+            rb.linearVelocity = -Vector2.up * jumpforce;
            
         }
         if(ispushed)

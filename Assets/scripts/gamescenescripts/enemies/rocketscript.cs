@@ -25,12 +25,12 @@ public class rocketscript : MonoBehaviour
         time = time + Time.deltaTime;
         if(time<traveltime)
         {
-            rb.velocity = Vector2.left*speed;
+            rb.linearVelocity = Vector2.left*speed;
             rb.gravityScale = 0;
             anim.SetBool("wingsup", true);
         }
         if (time >traveltime&&time<0.4f)
-            rb.velocity = Vector2.left * 0f;
+            rb.linearVelocity = Vector2.left * 0f;
         if(time>0.4&&time<1.2f)
         {
             anim.SetBool("wingsup", false);
