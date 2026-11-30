@@ -4,21 +4,20 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class loadingscene1 : MonoBehaviour
-{
-    // Start is called before the first frame update
-    void Start()
+{ 
+    async void Start()
     {
-        StartCoroutine(loadscene(5));
+        try
+        {
+            await Awaitable.WaitForSecondsAsync(2f, destroyCancellationToken);
+            SceneManager.LoadScene("settings");
+        }
+        catch(System.OperationCanceledException)
+        {
+            Debug.Log("Object is destroyed");
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-    IEnumerator loadscene(float time)
-    {
-        yield return new WaitForSecondsRealtime(time);
-        SceneManager.LoadScene("settings");
-    }
 }
+
+

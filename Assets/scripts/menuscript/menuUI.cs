@@ -18,7 +18,7 @@ public class menuUI : MonoBehaviour
     {
         audiomanager.instance.play("click");
         canvas.SetActive(false);
-        StartCoroutine(startmove());
+        anim.SetBool("startmove", true);
         StartCoroutine(setcamera(3f));
     }
     public void loadgameplay()
@@ -37,11 +37,7 @@ public class menuUI : MonoBehaviour
         FindFirstObjectByType<loadingscreen>().loadscreen();
     }
 
-    IEnumerator startmove()
-    {
-        anim.SetBool("startmove", true);
-        yield return new WaitForSecondsRealtime(2f);
-    }
+ 
     // ==========================  ABOVE  ACTIONS ARE PERFORMED WHEN PLAY BUTTON IS CLICKED ============================
     public void replay()
     {
