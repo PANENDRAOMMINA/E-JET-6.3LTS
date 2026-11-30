@@ -1,97 +1,87 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
 public class jetpacker : MonoBehaviour
 {
-    // Start is called before the first frame update
+    // ----- States -----
+    private enum State { Grounded, Thrusting, Falling }
+    private State state = State.Falling;
+
+    // ----- Same fields as before -----
     private Rigidbody2D rb;
-    private bool isgrounded;
-    public bool ispushed=false;
+    public bool ispushed = false;
     public Transform freepos;
     public float checkRadius;
     public LayerMask whatisground;
-
-
-    // New input system 
-    [SerializeField] private InputActionReference Thrust;
-    private InputAction thrust;
-
-
     public GameObject burst;
-    [SerializeField]
-    private float jumpforce;
-    private ParticleSystem particles;
-
-
+    [SerializeField] private float jumpforce;
     public Image fill;
 
     public static jetpacker instance;
+
+    private InputAction thrust;
+
     void Awake()
     {
-        rb = GetComponent<Rigidbody2D>(); 
-        particles = GetComponent<ParticleSystem>();
+        rb = GetComponent<Rigidbody2D>();
         fill = GameObject.Find("loadingfill").GetComponent<Image>();
+        if (instance == null) instance = this;
 
         thrust = new InputAction("Thrust", InputActionType.Button, "<Pointer>/press");
+    }
 
-
-
-        //Singleton pattern 
-        if (instance == null)
-        {
-            instance = this;
-        }
-
+    private void Start()
+    {
+        audiomanager.instance.play("bg sound");
     }
 
     void OnEnable() => thrust.Enable();
     void OnDisable() => thrust.Disable();
 
-    void Start()
-    {
-        audiomanager.instance.play("bg sound");
-        
-    }
-
-    private void FixedUpdate()
-    {
-        if (ispushed)
-        {
-            rb.AddForce(new Vector2(-3f, 0f), ForceMode2D.Impulse);
-        }
-    }
-
-    // Update is called once per frame
+    // ----- Decide the state (every frame) -----
     void Update()
     {
-        isgrounded = Physics2D.OverlapCircle(freepos.position, checkRadius, whatisground);
-        
-        
-        if(isgrounded==true&& thrust.WasPressedThisFrame())
-        {
-            rb.linearVelocity = Vector2.up*jumpforce;
-            burst.SetActive(true);
-            loadingbar.instance.decreasefuel();
-        }
-        else if (isgrounded==true)
-        {
-            loadingbar.instance.increasefuel();
-        }
-        if(thrust.IsPressed()&&fill.fillAmount>0)
-        {
-            rb.linearVelocity = Vector2.up * jumpforce;
-            burst.SetActive(true);
-            loadingbar.instance.decreasefuel();
-        }
-        else
-        {
-            burst.SetActive(false);
-            rb.linearVelocity = -Vector2.up * jumpforce;
-        }
+        bool grounded = Physics2D.OverlapCircle(freepos.position, checkRadius, whatisground);
+        bool wantsThrust = thrust.IsPressed() && fill.fillAmount > 0;
 
+        switch (state)
+        {
+            case State.Grounded:
+                loadingbar.instance.increasefuel();
+                if (wantsThrust)
+                    ChangeState(State.Thrusting);
+                break;
+
+            case State.Thrusting:
+                loadingbar.instance.decreasefuel();
+                if (!wantsThrust)
+                    ChangeState(grounded ? State.Grounded : State.Falling);
+                break;
+
+            case State.Falling:
+                if (grounded)
+                    ChangeState(State.Grounded);
+                else if (wantsThrust)
+                    ChangeState(State.Thrusting);
+                break;
+        }
     }
-    
+
+    // ----- One place where every state change happens -----
+    void ChangeState(State next)
+    {
+        Debug.Log($"Jetpack: {state} -> {next}");
+        state = next;
+        burst.SetActive(state == State.Thrusting);   // enter action
+    }
+
+    // ----- Physics on the fixed clock (Lesson 1) -----
+    void FixedUpdate()
+    {
+        rb.linearVelocity = (state == State.Thrusting ? Vector2.up : Vector2.down) * jumpforce;
+
+        if (ispushed)
+            rb.AddForce(new Vector2(-3f, 0f), ForceMode2D.Impulse);
+    }
 }

@@ -44,17 +44,21 @@ public class tutorialjetpacker : MonoBehaviour
         {
             case State.Grounded:
                 loadingbar.instance.increasefuel();
-                if (wantsThrust) ChangeState(State.Thrusting);
+                if (wantsThrust) 
+                    ChangeState(State.Thrusting);
                 break;
 
             case State.Thrusting:
                 loadingbar.instance.decreasefuel();
-                if (!wantsThrust) ChangeState(grounded ? State.Grounded : State.Falling);
+                if (!wantsThrust) 
+                    ChangeState(grounded ? State.Grounded : State.Falling);
                 break;
 
             case State.Falling:
-                if (grounded) ChangeState(State.Grounded);
-                else if (wantsThrust) ChangeState(State.Thrusting);
+                if (grounded) 
+                    ChangeState(State.Grounded);
+                else if (wantsThrust) 
+                    ChangeState(State.Thrusting);
                 break;
         }
     }
