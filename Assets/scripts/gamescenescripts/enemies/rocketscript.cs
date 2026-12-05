@@ -50,12 +50,7 @@ public class rocketscript : MonoBehaviour
         if (col.gameObject.tag == "Player")
         {
             Destroy(col.gameObject);
-            GameObject.Find("rocket spawner").GetComponent<spawner>().stopspawning = true;
-            GameObject.Find("scorecounter").SetActive(false);
-            audiomanager.instance.stop("bg sound");
-            audiomanager.instance.play("gameover");
-            anim.SetBool("isgameover", true);
-            pausescript.instance.ispaused = false;
+            GameEvents.RaisePlayerCrashed();
         }
 
     }

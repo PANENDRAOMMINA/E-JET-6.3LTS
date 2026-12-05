@@ -29,9 +29,6 @@ public class pole1 : MonoBehaviour
             if (transform.position.y > 7.03f)
             {
                 rb.linearVelocity = Vector2.down * 3f;
-                
-               
-
             }
             else
                 rb.linearVelocity = Vector2.down * 0f;
@@ -52,12 +49,7 @@ public class pole1 : MonoBehaviour
         if (col.gameObject.tag == "Player")
         {
             Destroy(col.gameObject);
-            GameObject.Find("rocket spawner").GetComponent<spawner>().stopspawning = true;
-            GameObject.Find("scorecounter").SetActive(false);
-            anim.SetBool("isgameover", true);
-            audiomanager.instance.stop("bg sound");
-            audiomanager.instance.play("gameover");
-            pausescript.instance.ispaused = false;
+            GameEvents.RaisePlayerCrashed();
 
         }
         if (col.gameObject.tag == "rocket")

@@ -37,11 +37,7 @@ public class rocket : MonoBehaviour
         if (col.gameObject.tag=="Player")
         {
             Destroy(col.gameObject);
-            GameObject.Find("rocket spawner").GetComponent<spawner>().stopspawning = true;
-            anim.SetBool("isgameover", true);
-            audiomanager.instance.stop("bg sound");
-            audiomanager.instance.play("gameover");
-            pausescript.instance.ispaused = false;
+            GameEvents.RaisePlayerCrashed();
         }
        
     }

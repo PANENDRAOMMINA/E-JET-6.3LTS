@@ -21,15 +21,18 @@ public class menuUI : MonoBehaviour
         anim.SetBool("startmove", true);
         StartCoroutine(setcamera(3f));
     }
+
     public void loadgameplay()
     {
         StartCoroutine(loadgameplay(3f));
     }
+
     IEnumerator loadgameplay(float time)
     {
         yield return new WaitForSecondsRealtime(time);
         SceneManager.LoadScene("gameplay");
     }
+
     IEnumerator setcamera(float time)
     {
         yield return new WaitForSeconds(time);
