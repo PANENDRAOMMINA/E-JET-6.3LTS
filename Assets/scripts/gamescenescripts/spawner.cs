@@ -777,6 +777,21 @@ public class spawner : MonoBehaviour
             StartCoroutine(spawn(0));
         }
          _time2++;
+
+       
     }
- 
+    // when enabled: start listening to GameEvents.PlayerCrashed
+    private void OnEnable() => GameEvents.PlayerCrashed += SpawningStopped;
+
+    // when disabled: stop listening
+    private void OnDisable() => GameEvents.PlayerCrashed -= SpawningStopped;
+
+    // when the player crashes:
+    //   stop spawning
+    private void SpawningStopped()
+    {
+        spawner.instance.stopspawning = true;
+    }
+
+
 }
