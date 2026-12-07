@@ -20,12 +20,10 @@ public class GameOverHandler : MonoBehaviour
 
     public void OnPlayerCrashed()
     {
-        GameObject.Find("rocket spawner").GetComponent<spawner>().stopspawning = true;
         Animator anim = GameObject.Find("Gameover").GetComponent<Animator>();
         anim.enabled = true;
         anim.SetBool("isgameover", true);
         audiomanager.instance.stop("bg sound");
         audiomanager.instance.play("gameover");
-        pausescript.instance.ispaused = false;
     }
 }

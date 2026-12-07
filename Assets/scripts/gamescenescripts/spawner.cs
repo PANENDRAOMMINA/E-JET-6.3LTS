@@ -776,21 +776,19 @@ public class spawner : MonoBehaviour
             CancelInvoke("spawnrock8");
             StartCoroutine(spawn(0));
         }
-         _time2++;
-
-       
+        _time2++;
     }
     // when enabled: start listening to GameEvents.PlayerCrashed
-    private void OnEnable() => GameEvents.PlayerCrashed += SpawningStopped;
+    private void OnEnable() => GameEvents.PlayerCrashed += PlayerCrashed;
 
     // when disabled: stop listening
-    private void OnDisable() => GameEvents.PlayerCrashed -= SpawningStopped;
+    private void OnDisable() => GameEvents.PlayerCrashed -= PlayerCrashed;
 
     // when the player crashes:
     //   stop spawning
-    private void SpawningStopped()
+    private void PlayerCrashed()
     {
-        spawner.instance.stopspawning = true;
+        stopspawning = true;
     }
 
 

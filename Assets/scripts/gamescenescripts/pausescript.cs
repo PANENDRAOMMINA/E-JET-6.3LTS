@@ -14,7 +14,29 @@ public class pausescript : MonoBehaviour
 
 
     private InputAction back;
-   
+
+
+    void OnEnable()
+    {
+        back.Enable();
+        // start listening to GameEvents.PlayerCrashed
+        GameEvents.PlayerCrashed += PlayerCrashed;
+    }
+
+    void OnDisable()
+    {
+        back.Disable();
+        // stop listening
+        GameEvents.PlayerCrashed -= PlayerCrashed;
+    }
+
+    // when the player crashes:
+    //   stop allowing pause
+    public void PlayerCrashed()
+    {
+        ispaused = false;
+    }
+
     public void Awake()
     {
         ispaused = true;
@@ -57,4 +79,6 @@ public class pausescript : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(0);
     }
+
+
 }
