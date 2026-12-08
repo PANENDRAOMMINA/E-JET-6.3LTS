@@ -54,7 +54,7 @@ public class pole1 : MonoBehaviour
         }
         if (col.gameObject.tag == "rocket")
         {
-            Destroy(col.gameObject);
+            col.gameObject.SetActive(false);
         }
 
 

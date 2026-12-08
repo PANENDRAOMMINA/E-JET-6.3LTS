@@ -23,9 +23,38 @@ public class spawner : MonoBehaviour
     public  float _time2=0;
    
     public static spawner instance;
-    
 
-     public void Awake()
+    List<GameObject> rocketPool = new List<GameObject>();
+
+    GameObject SpawnRocket(GameObject prefab, Vector3 position, Quaternion rotation)
+    {
+    
+        // 1. look through rocketPool for a rocket that is switched off
+        //      if found: set its position and rotation, switch it on, return it
+        foreach(GameObject r in rocketPool)
+        {
+            if(!r.activeInHierarchy)
+            {
+                r.transform.position = position;
+                r.transform.rotation = rotation;
+                r.SetActive(true);
+                return r;
+            }
+        }
+        // 2. none free:
+        //      make a new one with Instantiate(prefab, position, rotation)
+        //      add it to rocketPool
+        //      log "Created rocket #" + the pool count
+        //      return it
+        GameObject newRocket = Instantiate(prefab, position, rotation);
+        rocketPool.Add(newRocket);
+        Debug.Log("Created rocket #" + rocketPool.Count);
+        return newRocket;
+    }
+
+
+
+    public void Awake()
     {
         if(instance==null)
         {
@@ -63,7 +92,7 @@ public class spawner : MonoBehaviour
         if (_time2 < 7 && stopspawning == false)
         { 
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
             _time2++;
         }
         // set 2-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -72,12 +101,12 @@ public class spawner : MonoBehaviour
             if (_time2 % 2 != 0)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y2), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             else
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y2, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             _time2++;
            
@@ -88,32 +117,32 @@ public class spawner : MonoBehaviour
             if (_time2 == 18)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 20)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 22)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 24)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 26)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 28)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             _time2++;
         }
@@ -124,32 +153,32 @@ public class spawner : MonoBehaviour
             if (_time2 == 30)
             {
                 Vector3 v = new Vector3(transform.position.x, -4.04f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 31)
             {
                 Vector3 v = new Vector3(transform.position.x, 0, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 32)
             {
                 Vector3 v = new Vector3(transform.position.x, 3.98f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 33)
             {
                 Vector3 v = new Vector3(transform.position.x, -4.04f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 34)
             {
                 Vector3 v = new Vector3(transform.position.x, 0, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 35)
             {
                 Vector3 v = new Vector3(transform.position.x, 3.98f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (  _time2 == 35)
             {
@@ -182,53 +211,53 @@ public class spawner : MonoBehaviour
             if(_time2==37)
             {
                 Vector3 v = new Vector3(transform.position.x, -3.98f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 38)
             {
                 Vector3 v = new Vector3(transform.position.x, -3.03f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 39)
             {
                 Vector3 v = new Vector3(transform.position.x, -1.89f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 40)
             {
                 Vector3 v = new Vector3(transform.position.x, -1f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
            if(_time2==41)
             {
                 Vector3 v = new Vector3(transform.position.x, 0, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if(_time2==43)
             {
                 Vector3 v = new Vector3(transform.position.x,3.98f , 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if(_time2==44)
             {
                 Vector3 v = new Vector3(transform.position.x, 3.03f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
            
             if (_time2 == 45)
             {
                 Vector3 v = new Vector3(transform.position.x, 2.00f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 46)
             {
                 Vector3 v = new Vector3(transform.position.x, 1.34f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2 == 47)
             {
                 Vector3 v = new Vector3(transform.position.x, 0f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             if (_time2==48)
             {
@@ -255,12 +284,12 @@ public class spawner : MonoBehaviour
             if (_time2 % 2 != 0)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(0.63f,4.11f), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
             else
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(-0.83f, -3.98f), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
         }
        //set 2-------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -284,7 +313,7 @@ public class spawner : MonoBehaviour
         }
         if(_time2>=74&&_time2<77 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(-3.16f, y1)), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(-3.16f, y1)), Quaternion.identity);
         }
         if(_time2>=77 && stopspawning == false)
         {
@@ -294,7 +323,7 @@ public class spawner : MonoBehaviour
         if(_time2>=79&&_time2<83 && stopspawning == false)
         {
             plat2.SetActive(false);
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y2)), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y2)), Quaternion.identity);
         }
         if (_time2==83 && stopspawning == false)
         {
@@ -303,11 +332,11 @@ public class spawner : MonoBehaviour
         //set 5--------------------------------------------------------------------------------------------------------------------------
         if(_time2==86 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
         }
         if(_time2==87 && stopspawning == false)
         {
@@ -335,7 +364,7 @@ public class spawner : MonoBehaviour
        if(_time2>=91&&_time2<=94)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-            Instantiate(rocket,v,Quaternion.identity);
+            SpawnRocket(rocket,v,Quaternion.identity);
         }
         //SET 2---------------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2==95&&stopspawning==false)
@@ -345,7 +374,7 @@ public class spawner : MonoBehaviour
         if(_time2>=96&&_time2<102)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(1.7f, -4.2f), 0);       //6 rockets
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         if(_time2==102&&stopspawning==false)
         {
@@ -367,7 +396,7 @@ public class spawner : MonoBehaviour
             if (_time2 == 109 || _time2 == 111)
             {
                 Vector3 v = new Vector3(transform.position.x, -4.2f, 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }                                                                                            //3 rockets
         }
        if(_time2==112&&stopspawning==false)
@@ -379,7 +408,7 @@ public class spawner : MonoBehaviour
         if(_time2>112&&_time2<126&&stopspawning == false)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-            Instantiate(rocket, v, Quaternion.identity);                                                //13 rockets
+            SpawnRocket(rocket, v, Quaternion.identity);                                                //13 rockets
         }
         //SET 6 --------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2==127&& stopspawning == false)
@@ -390,12 +419,12 @@ public class spawner : MonoBehaviour
         if(_time2>=130&&_time2<137)
         { 
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, 0.7f), 0);
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         if(_time2>=137&&_time2<144)                                                                    //14 rockets
         {
             Vector3 V = new Vector3(transform.position.x, Random.Range(-0.7f, y3), 0);
-            Instantiate(rocket, V, Quaternion.identity);
+            SpawnRocket(rocket, V, Quaternion.identity);
         }
         if(_time2==144)
         {
@@ -409,7 +438,7 @@ public class spawner : MonoBehaviour
         if(_time2>=148&&_time2<150 && stopspawning == false)
         {
             Vector3 V = new Vector3(transform.position.x, Random.Range(y1, y3), 0);
-            Instantiate(rocket, V, Quaternion.identity);
+            SpawnRocket(rocket, V, Quaternion.identity);
         }
         if(_time2==150 && stopspawning == false)
         {
@@ -419,7 +448,7 @@ public class spawner : MonoBehaviour
         if(_time2>=151&&_time2<153 && stopspawning == false)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);                //6 rockets
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         if (_time2 == 153 && stopspawning == false)
         {
@@ -432,12 +461,12 @@ public class spawner : MonoBehaviour
             if (_time2 % 2 != 0)
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y2), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }                                                                                      //9 rockets
             else
             {
                 Vector3 v = new Vector3(transform.position.x, Random.Range(y2, y3), 0);
-                Instantiate(rocket, v, Quaternion.identity);
+                SpawnRocket(rocket, v, Quaternion.identity);
             }
         }
         //SET 9---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -448,17 +477,17 @@ public class spawner : MonoBehaviour
         }
         if(_time2==169 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 1f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);             //8 rockets
-            Instantiate(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 1f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);             //8 rockets
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
         }
         if(_time2==170 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
         }
         if(_time2==172 && stopspawning == false)
         {
@@ -488,7 +517,7 @@ public class spawner : MonoBehaviour
         if(_time2>=177&&_time2<183 && stopspawning == false)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, -3.1f), 0);         //5
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         if(_time2==183 && stopspawning == false)
         {
@@ -505,18 +534,18 @@ public class spawner : MonoBehaviour
 
         if (_time2== 188 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
         }
         if(_time2== 190 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);    //6
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);    //6
         }
         if(_time2== 192 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);
         }
         //SET 3-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2>=193 &&_time2<196 && stopspawning == false)
@@ -527,18 +556,18 @@ public class spawner : MonoBehaviour
         //SET 4-------------------------------------------------------------------------------------------------------------------------------------------------------------------------
        if(_time2== 197 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -4.17f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4.17f, 0), Quaternion.identity);
         }
        if(_time2== 198 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -4.1f, 0), Quaternion.identity);            //6
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4.1f, 0), Quaternion.identity);            //6
         }
         if (_time2 == 200 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -1f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -4.1f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -1f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4.1f, 0), Quaternion.identity);
         }
         if(_time2 == 201 && stopspawning == false)
         {
@@ -561,7 +590,7 @@ public class spawner : MonoBehaviour
                 Instantiate(roundaboutrocket, new Vector3(0, Random.Range(y1, y2), 0) , Quaternion.identity);
             }
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, y3), 0);                              //20
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         //SET 2-----------------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2>=222&&_time2< 230 && stopspawning == false)
@@ -571,7 +600,7 @@ public class spawner : MonoBehaviour
                 pole1.instance.moved = true;
             }
             Vector3 v = new Vector3(transform.position.x, y3, 0);
-            Instantiate(rocket, v, Quaternion.identity);                                                         //8
+            SpawnRocket(rocket, v, Quaternion.identity);                                                         //8
         }
         //SET3 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         if (_time2== 231 && stopspawning == false)
@@ -583,7 +612,7 @@ public class spawner : MonoBehaviour
         if(_time2>=232&&_time2< 236 && stopspawning == false)
         {
             Vector3 v = new Vector3(transform.position.x, Random.Range(y1, -3.16f), 0);                              //4
-            Instantiate(rocket, v, Quaternion.identity);
+            SpawnRocket(rocket, v, Quaternion.identity);
         }
         if(_time2==236)
         {
@@ -602,19 +631,19 @@ public class spawner : MonoBehaviour
         if(_time2== 243 && stopspawning == false)
         {
             
-            Instantiate(rocket, new Vector3(transform.position.x, 3.7f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -4.21f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.7f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4.21f, 0), Quaternion.identity);
         }
         if (_time2 == 244 && stopspawning == false)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, 2.29f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);                          //6
+            SpawnRocket(rocket, new Vector3(transform.position.x, 2.29f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2.8f, 0), Quaternion.identity);                          //6
         }
         if (_time2 == 245 && stopspawning == false)
         {
           
-            Instantiate(rocket, new Vector3(transform.position.x, 1.9f, 0), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 1.9f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2f, 0), Quaternion.identity);
         }
         if(_time2==246)
         {
@@ -657,7 +686,7 @@ public class spawner : MonoBehaviour
             }
             else
             {
-                Instantiate(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);         //8
+                SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(y1, y3), 0), Quaternion.identity);         //8
             }                                                                                                           
         }
        //SET 3------------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -725,7 +754,7 @@ public class spawner : MonoBehaviour
         //SET1 -------------------------------------------------------------------------------------------------------------------------------------------------------
         if (_time2 >= 276&&_time2<288)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(1.95f, -3.1f),0), Quaternion.identity); //12
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(1.95f, -3.1f),0), Quaternion.identity); //12
         }
         if(_time2==289)
         {
@@ -739,16 +768,16 @@ public class spawner : MonoBehaviour
         //SET2-------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2>=294&&_time2<296)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -3.05f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -3.05f, 0), Quaternion.identity);
         }
         if(_time2>=298&&_time2<301)                                                                                      //6
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -2.6f, 0), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2.6f, 0), Quaternion.identity);
         }
         //SET 3---------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2>=302&&_time2<311)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, Random.Range(1.95f, -3.1f), 0), Quaternion.identity); //10
+            SpawnRocket(rocket, new Vector3(transform.position.x, Random.Range(1.95f, -3.1f), 0), Quaternion.identity); //10
         }
         //SET 4---------------------------------------------------------------------------------------------------------------------------------------------------------------
         if(_time2==312&&_time2==313)
@@ -764,11 +793,11 @@ public class spawner : MonoBehaviour
         //SET 5
         if(_time2==317||_time2==318||_time2==319)
         {
-            Instantiate(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);     //15
-            Instantiate(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
-            Instantiate(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -4f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, -2f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 1.91f), Quaternion.identity);     //15
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.12f), Quaternion.identity);
+            SpawnRocket(rocket, new Vector3(transform.position.x, 3.99f), Quaternion.identity);
         }
         if(_time2==318)
         {
