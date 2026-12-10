@@ -6,7 +6,7 @@ public class rocket : MonoBehaviour
 {
     // Start is called before the first frame update
     public Rigidbody2D rb;
-    public float speed;
+    public RocketSettings settings;
     public static rocket instance;
     private Animator anim;
    
@@ -30,7 +30,7 @@ public class rocket : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        rb.linearVelocity = Vector2.left * speed;
+        rb.linearVelocity = Vector2.left * settings.speed;
     }
     private void OnCollisionEnter2D(Collision2D col)
     {
