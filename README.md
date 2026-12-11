@@ -13,6 +13,14 @@ I first made E-JET solo in 2019. In 2026 I moved it to **Unity 6.3** and rebuilt
 
 **Panendra Ommina** (solo): all code in C#, 2D art in Inkscape, music in Bosca Ceoil.
 
+## How I built this
+
+- **2019 original:** I wrote the whole game myself: code, art and music. That version is in my [original E-JET repository](https://github.com/PANENDRAOMMINA/E-JET), with commits from 2020.
+- **2026 rebuild:** I used Claude (Anthropic's AI assistant) as a **tutor** to learn modern Unity patterns: state machines, events, object pooling, ScriptableObjects, the new Input System and `Awaitable`. After each topic, I applied it to E-JET myself.
+- About **70%** of the code is still my original code, and about **30%** is code I reworked after those lessons.
+- Each lesson is its own commit (for example *"Lesson 5: Object Pooling for spawner System"*), so you can follow every change step by step.
+- This README was written with help from Claude, which is why its commit lists Claude as a co-author.
+
 ## Controls
 
 | Input | Action |
