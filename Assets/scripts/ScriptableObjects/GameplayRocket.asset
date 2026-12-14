@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75b11682ec24eda44b37b2d7c8e6f758, type: 3}
   m_Name: GameplayRocket
   m_EditorClassIdentifier: Assembly-CSharp::RocketSettings
-  speed: 0
+  speed: 4.5
