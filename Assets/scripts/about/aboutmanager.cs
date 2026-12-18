@@ -16,11 +16,19 @@ public class aboutmanager : MonoBehaviour
         back = new InputAction("Back", InputActionType.Button, "<keyboard>/Escape");
     }
 
-    // Start is called before the first frame update
-    void Start()
+    void OnEnable()
     {
-        
+        // switch the back action on
+        back.Enable();
     }
+
+    void OnDisable()
+    {
+        back.Disable();
+        // switch the back action off
+    }
+
+
 
     // Update is called once per frame
     void Update()
