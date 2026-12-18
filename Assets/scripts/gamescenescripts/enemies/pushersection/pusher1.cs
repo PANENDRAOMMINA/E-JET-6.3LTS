@@ -10,7 +10,7 @@ public class pusher1 : MonoBehaviour
     public bool forcemove;
     public Rigidbody2D rb;
     public static pusher1 instance;
-    private bool thrust = false;
+    
     private float time = 0;
 
     void Awake()
@@ -24,11 +24,7 @@ public class pusher1 : MonoBehaviour
        
         
     }
-    void Start()
-    {
-        time = 0;
-        Debug.Log(transform.position.x);
-    }
+   
 
 
     private void Update()
@@ -46,9 +42,9 @@ public class pusher1 : MonoBehaviour
                 {
                     rb.linearVelocity = Vector2.left * 0f;
                 }
-                StartCoroutine(Waittime(1.2f));
+                
 
-                if (transform.position.x < 7.3f && thrust)
+                if (transform.position.x<7.3f && time>2.2f)
                 {
 
                     if (transform.position.x > 3.1f)
@@ -70,7 +66,7 @@ public class pusher1 : MonoBehaviour
                 else
                 {
                     rb.linearVelocity = Vector2.right * 0f;
-                    thrust = false;
+                    
                     forcemove = false;
                     time = 0;
                 }
@@ -81,10 +77,7 @@ public class pusher1 : MonoBehaviour
 
 
     }
-    void FixedUpdate()
-    {
-       
-    }
+   
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.tag=="Player")
@@ -92,13 +85,5 @@ public class pusher1 : MonoBehaviour
             jetpacker.instance.ispushed = true;
         }
     }
-    IEnumerator Waittime(float time)
-    {
-        if (!thrust)
-        {
-            yield return new WaitForSecondsRealtime(time);
-            thrust = true;
-        }
-
-    }
+   
 }
