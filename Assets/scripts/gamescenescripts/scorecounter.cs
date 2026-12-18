@@ -23,7 +23,7 @@ public class scorecounter : MonoBehaviour
     void Start()
     {
         bestScore = PlayerPrefs.GetFloat("highscore", 0);
-        highscore.text = bestScore.ToString();
+        highscore.text = bestScore.ToString("F2");
     }
 
     void OnEnable()
@@ -59,8 +59,8 @@ public class scorecounter : MonoBehaviour
         if (spawner.instance.stopspawning == false)
         {
             score += Time.deltaTime;
-            score = Mathf.Round(score * 100f) / 100f;
-            scoretext.text = score.ToString();
+            
+            scoretext.text = score.ToString("F2");
             
         }
     }
