@@ -10,6 +10,8 @@ public class scorecounter : MonoBehaviour
     private float score;
     public Text scoretext;
     public Text highscore;
+
+    private float bestScore;
      void Awake()
     {
         if(instance==null)
@@ -20,7 +22,35 @@ public class scorecounter : MonoBehaviour
     }
     void Start()
     {
-        highscore.text = PlayerPrefs.GetFloat("highscore", 0).ToString();
+        bestScore = PlayerPrefs.GetFloat("highscore", 0);
+        highscore.text = bestScore.ToString();
+    }
+
+    void OnEnable()
+    {
+        // start listening to GameEvents.PlayerCrashed
+        GameEvents.PlayerCrashed += SaveHighScore;
+    }
+
+    void OnDisable()
+    {
+        // stop listening
+        GameEvents.PlayerCrashed -= SaveHighScore;
+        SaveHighScore();                            
+    }
+
+    void SaveHighScore()
+    {
+        // if score is bigger than bestScore:
+        //   bestScore becomes score
+        //   save it with PlayerPrefs.SetFloat
+        //   call PlayerPrefs.Save()
+        if (score > bestScore)
+        {
+            bestScore = score;
+            PlayerPrefs.SetFloat("highscore", bestScore);
+            PlayerPrefs.Save();
+        }
     }
 
     // Update is called once per frame
@@ -31,19 +61,8 @@ public class scorecounter : MonoBehaviour
             score += Time.deltaTime;
             score = Mathf.Round(score * 100f) / 100f;
             scoretext.text = score.ToString();
-            if(score>PlayerPrefs.GetFloat("highscore",0))
-            {
-                PlayerPrefs.SetFloat("highscore",score);
-            }
-        }
-        else
-        {
             
         }
     }
      
-
-    
-        
-    
 }
